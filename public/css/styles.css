@@ -1,0 +1,603 @@
+/* ==========================================================================
+   GOKU LAB - HOJA DE ESTILOS BASE (ETAPA 1)
+   ========================================================================== */
+
+/* 1. VARIABLES GLOBALES (Manual de Identidad) */
+:root {
+    /* Colores Principales */
+    --primary-color: #26AAA3;
+    --sec-green: #67A934;
+    --sec-red: #D61A1F;
+    --sec-yellow: #F8B50E;
+    
+    /* Colores Neutros */
+    --text-dark: #1A1A1A;
+    --bg-light: #F5F5F5;
+    --white: #FFFFFF;
+    
+    /* Tipografías */
+    --font-heading: 'Eastman', 'Poppins', sans-serif;
+    --font-body: 'Poppins', sans-serif;
+    
+    /* Sombras y transiciones */
+    --shadow-sm: 0 4px 6px rgba(0,0,0,0.05);
+    --shadow-md: 0 10px 15px rgba(0,0,0,0.1);
+    --transition: all 0.3s ease;
+}
+
+/* 2. CONFIGURACIÓN DE FUENTES (Archivos locales en Etapa 2) */
+@font-face {
+    font-family: 'Eastman';
+    src: url('./assets/fonts/EastmanRomanTrial-Extrabold.otf') format('opentype');
+    font-weight: 800;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Poppins';
+    src: url('./assets/fonts/Poppins-SemiBold.otf') format('opentype');
+    font-weight: 600;
+    font-style: normal;
+}
+
+/* 3. RESET Y ESTILOS BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-dark);
+    line-height: 1.6;
+    background-color: var(--white);
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+ul {
+    list-style: none;
+}
+
+/* Utilidades */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.text-center { text-align: center; }
+.section-padding { padding: 5rem 0; }
+.bg-light { background-color: var(--bg-light); }
+.highlight { color: var(--primary-color); }
+
+/* 4. COMPONENTES: BOTONES */
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: #1e8f89;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+.btn-outline:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.btn-large {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+}
+
+.btn-block {
+    display: block;
+    width: 100%;
+}
+
+/* 5. HEADER Y NAVEGACIÓN */
+.header {
+    background-color: var(--white);
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 1rem 0;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-svg {
+    height: 40px; 
+    width: auto;
+    position: relative;
+    z-index: 1001; /* Asegura que el logo quede por encima del menú desplegado */
+}
+
+/* Estilos del botón Hamburguesa */
+.hamburger {
+    display: block;
+    cursor: pointer;
+    border: none;
+    background: none;
+    z-index: 1001;
+}
+
+.hamburger .bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    transition: all 0.3s ease-in-out;
+    background-color: var(--text-dark);
+    border-radius: 3px;
+}
+
+/* Menú oculto por defecto en móvil */
+.main-nav {
+    position: fixed;
+    left: -100%;
+    top: 0;
+    gap: 0;
+    flex-direction: column;
+    background-color: var(--white);
+    width: 100%;
+    height: 100vh;
+    text-align: center;
+    transition: left 0.3s ease-in-out;
+    display: flex !important; /* El !important anula cualquier display:none previo */
+    justify-content: center;
+    align-items: center;
+    z-index: 999; /* Garantiza que el menú pase por ENCIMA del resto de la página */
+}
+
+/* Clases activas agregadas por JS */
+.main-nav.active {
+    left: 0;
+}
+
+.main-nav a {
+    margin: 1rem 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+
+
+
+.hamburger.active .bar:nth-child(2) { opacity: 0; }
+.hamburger.active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.hamburger.active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* Media Query para escritorio */
+@media (min-width: 992px) {
+    .logo-svg { height: 50px; }
+    .hamburger { display: none; }
+    .main-nav {
+        position: static;
+        flex-direction: row;
+        height: auto;
+        width: auto;
+        background-color: transparent;
+        box-shadow: none;
+        gap: 2rem;
+    }
+    .main-nav a {
+        margin: 0;
+        font-size: 0.9rem;
+    }
+    .main-nav a:not(.btn):hover {
+        color: var(--primary-color);
+    }
+}
+
+/* 6. HERO SECTION */
+.hero {
+    padding: 4rem 0 2rem;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.hero-text h1 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+}
+
+.hero-text .subtitle {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    color: #4a4a4a;
+}
+
+.hero-image-placeholder {
+    width: 100%;
+    height: 300px;
+    background-color: #E0E0E0;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    text-align: center;
+    padding: 1rem;
+    border: 2px dashed #999;
+}
+
+@media (min-width: 992px) {
+    .hero-content {
+        flex-direction: row;
+        align-items: center;
+    }
+    .hero-text, .hero-image-placeholder {
+        flex: 1;
+    }
+    .hero-text h1 { font-size: 3.5rem; }
+    .hero-image-placeholder { height: 450px; }
+}
+
+/* 7. FILOSOFÍA */
+.philosophy {
+    padding: 3rem 0;
+    background-color: var(--sec-yellow);
+    color: var(--text-dark);
+}
+
+.philosophy h2 { font-size: 2rem; margin-bottom: 0.5rem; }
+.philosophy .highlight { color: var(--white); }
+.lead-text { font-size: 1.2rem; font-weight: 600; }
+
+/* 8. PROPUESTA DE VALOR */
+.comparison-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.comparison-card {
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: var(--shadow-sm);
+}
+
+.comparison-card.others {
+    background-color: var(--bg-light);
+    border-top: 5px solid #999;
+}
+
+.comparison-card.goku-lab {
+    background-color: var(--white);
+    border-top: 5px solid var(--primary-color);
+    box-shadow: var(--shadow-md);
+    transform: scale(1.02); /* Destaca la tarjeta de Goku Lab */
+}
+
+.comparison-card ul li {
+    margin-bottom: 1rem;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.comparison-card.others ul li::before { content: "✕"; position: absolute; left: 0; color: #999; }
+.comparison-card.goku-lab ul li::before { content: "✓"; position: absolute; left: 0; color: var(--sec-green); font-weight: bold; }
+
+@media (min-width: 768px) {
+    .comparison-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* 9. CURSOS (Grid de Tarjetas) */
+.courses-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.course-card {
+    background: var(--white);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.course-img-placeholder {
+    height: 180px;
+    background-color: #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.course-content {
+    padding: 1.5rem;
+}
+
+.course-content h3 { color: var(--primary-color); }
+.course-content p { font-size: 0.9rem; margin-bottom: 1rem; }
+.course-tag {
+    display: inline-block;
+    background-color: var(--bg-light);
+    font-size: 0.8rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+    color: var(--sec-red);
+    font-weight: 600;
+}
+
+@media (min-width: 768px) {
+    .courses-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* 10. RUTAS DE EDADES */
+.ages-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+    text-align: center;
+}
+
+.age-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.age-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-size: 1.2rem;
+    font-family: var(--font-heading);
+    box-shadow: var(--shadow-sm);
+}
+
+.bg-yellow { background-color: var(--sec-yellow); }
+.bg-green { background-color: var(--sec-green); }
+.bg-red { background-color: var(--sec-red); }
+.bg-primary { background-color: var(--primary-color); }
+
+@media (min-width: 768px) {
+    .ages-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* 11. GALERÍA */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 3rem;
+}
+
+.gallery-item {
+    background-color: #ddd;
+    height: 200px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+}
+
+@media (min-width: 768px) {
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 992px) {
+    .gallery-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* 12. CONTACTO (Formulario Temporal Formspree) */
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+}
+
+.contact-info h2 { color: var(--primary-color); }
+.slogan-small { font-style: italic; color: var(--sec-green); margin-top: 1rem; font-weight: 600; }
+
+.contact-form {
+    background: var(--bg-light);
+    padding: 2rem;
+    border-radius: 15px;
+}
+
+.form-group { margin-bottom: 1.5rem; }
+.form-row { display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 1.5rem; }
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+input[type="text"], input[type="tel"], input[type="email"], input[type="number"], select {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: var(--font-body);
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.checkbox-group input { margin-top: 0.3rem; }
+.text-link { color: var(--primary-color); text-decoration: underline; }
+
+@media (min-width: 768px) {
+    .contact-container { grid-template-columns: 1fr 1fr; align-items: center; }
+    .form-row { flex-direction: row; }
+    .half { flex: 1; }
+}
+
+/* 13. FOOTER */
+.footer {
+    background-color: var(--text-dark);
+    color: var(--white);
+    padding: 4rem 0 2rem;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    border-bottom: 1px solid #333;
+    padding-bottom: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-logo p { margin-top: 0.5rem; font-size: 0.9rem; color: #aaa; }
+.footer-links { display: flex; flex-direction: column; gap: 1rem; }
+.footer-links a:hover { color: var(--primary-color); }
+.footer-bottom { text-align: center; font-size: 0.8rem; color: #888; }
+
+@media (min-width: 768px) {
+    .footer-content { flex-direction: row; justify-content: space-between; }
+}
+
+/* 14. BOTÓN FLOTANTE WHATSAPP */
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 40px;
+    right: 40px;
+    background-color: #25d366;
+    color: #FFF;
+    border-radius: 50px;
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 2px 2px 3px #999;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+    background-color: #20b858;
+}
+
+/* 15. ANIMACIONES BÁSICAS */
+.fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   PARCHE DEFINITIVO PARA EL MENÚ MÓVIL
+   ========================================= */
+#main-nav {
+    position: fixed !important;
+    top: 0 !important;
+    left: -100% !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background-color: var(--white) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    transition: left 0.4s ease-in-out !important;
+    z-index: 999 !important;
+}
+
+#main-nav.active {
+    left: 0 !important;
+}
+
+/* Devolverlo a la normalidad en PC */
+@media (min-width: 992px) {
+    #main-nav {
+        position: static !important;
+        flex-direction: row !important;
+        height: auto !important;
+        width: auto !important;
+        background-color: transparent !important;
+    }
+}
